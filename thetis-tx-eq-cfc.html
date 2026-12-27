@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thetis TX EQ + CFC Advisor V4 | 4L³ RF LAB – GEORGIA</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121821;
+      --panel-alt: #18202c;
+      --border: #263244;
+      --text: #e6edf5;
+      --muted: #8ea0b5;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --cyan: #38bdf8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Georgian", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .grid-top {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-top { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--panel-alt);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover {
+      background: #202b3a;
+      border-color: #3b4d68;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+    }
+
+    input[type="file"] { display: none; }
+
+    .dropzone {
+      border: 1.5px dashed #34445c;
+      background: rgba(24, 32, 44, 0.45);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      transition: border-color 0.15s, background 0.15s;
+      cursor: pointer;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--text);
+    }
+
+    .folder-list-wrap {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .folder-list-wrap label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+    }
+
+    select:focus, input[type="number"]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .params-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .file-meta {
+      margin-top: 12px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: none;
+      word-break: break-word;
+    }
+
+    .file-meta strong { color: var(--text); }
+
+    .alerts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .alert {
+      border-radius: 9px;
+      padding: 10px 13px;
+      font-size: 0.86rem;
+      border: 1px solid transparent;
+    }
+
+    .alert-warn {
+      background: rgba(245, 158, 11, 0.1);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .alert-info {
+      background: rgba(56, 189, 248, 0.08);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      height: 290px;
+      position: relative;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #0d131c;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .swatch-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child,
+    th:last-child, td:last-child {
+      text-align: center;
+    }
+
+    th {
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(24, 32, 44, 0.65);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .act-cut { color: #f87171; font-weight: 700; }
+    .act-boost { color: #4ade80; font-weight: 700; }
+    .act-hold { color: var(--muted); }
+
+    .kpi-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+
+    .kpi-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 10px;
+    }
+
+    .kpi-pill span { color: var(--muted); margin-right: 4px; }
+
+    .hidden { display: none !important; }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+   
+    :root{--bg:#0b1724;--panel:#142335;--panel-alt:#193144;--border:#354c60;--text:#e6eff6;--muted:#a7bccd;--accent:#60d6ce;--accent-hover:#49c4bb;--amber:#edc878;}
+    body{background:radial-gradient(ellipse at top,#1c3445 0%,#0b1724 55%);}
+    .container{max-width:1240px}
+    .brand{display:flex;align-items:center;gap:14px;min-width:0}
+    .brand img{width:76px;height:76px;object-fit:contain;flex:none}
+    .brand-name{font-weight:800;color:#edc878;font-size:.85rem;letter-spacing:.06em}
+    header h1{font-size:clamp(1.2rem,3vw,1.8rem);flex-wrap:wrap}
+    .back{display:inline-block;color:#60d6ce;margin-bottom:14px;text-decoration:none;font-size:.9rem}
+    .lang{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+    .lang button[aria-pressed=true],.btn-primary{color:#10212c;background:#60d6ce;border-color:#60d6ce}
+    .lang button img{width:25px;height:17px;object-fit:cover}
+    .help{margin-bottom:16px;color:var(--muted);font-size:.88rem}
+    .help summary{color:#edc878;cursor:pointer;font-weight:700}
+    .help p{margin:10px 0 0}
+    .footer{text-align:center;color:#edc878;font-size:.85rem;padding:20px 0}
+    @media(max-width:600px){.brand img{width:64px;height:64px}.brand{gap:10px}.container{padding:14px 10px 24px}.lang{justify-content:start}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="https://4l-info.blogspot.com/p/calculators.html">← კალკულატორებში დაბრუნება</a>
+    <header>
+      <div class="brand"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhCK28h3oBxNFgcYWsXLPIN9u-tkyCgIHrLy73RFLM_dnvnmfkXgpJmIwzv0L0XD30m0KQ50fsKaCRClqjL7N_wKiKzIfxFON3X4IpmLwvoSddwFmEHrpyacm4XiMkPGCsLkszcthNjzRZHzNL57_5L9o1nzgTQ2k5IP6-g11BLUc-0dh0/s1600/e26f1897-80d8-4f75-a807-cdd80111f02c.png" alt="4L³ RF LAB – GEORGIA"><div><div class="brand-name">4L³ RF LAB – GEORGIA</div>
+        <h1>
+          Thetis TX EQ + CFC Advisor
+          <span class="badge">V4 • Offline HTML</span>
+        </h1>
+        <p class="subtitle">ჩანაწერი: სუფთა მიკროფონი (EQ, CFC, COMP გამორთული) — 1/3-ოქტავური LTAS + RBJ Peaking EQ + CFC</p>
+      </div></div>
+      <div class="lang"><button class="btn btn-sm" type="button" data-lang="ka" aria-pressed="true"><svg aria-hidden="true" width="25" height="17" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><path d="M15 0v20M0 10h30" stroke="#d3242e" stroke-width="3"/><path d="M7 2v5M4.5 4.5h5M23 2v5M20.5 4.5h5M7 13v5M4.5 15.5h5M23 13v5M20.5 15.5h5" stroke="#d3242e" stroke-width="1.6"/></svg> ქართული</button><button class="btn btn-sm" type="button" data-lang="en" aria-pressed="false"><svg aria-hidden="true" width="25" height="17" viewBox="0 0 60 40"><rect width="60" height="40" fill="#15346a"/><path d="M0 0L60 40M60 0L0 40" stroke="white" stroke-width="9"/><path d="M0 0L60 40M60 0L0 40" stroke="#c82135" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="white" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#c82135" stroke-width="7"/></svg> English</button></div>
+      <div class="btn-row" style="margin:0;">
+        <button id="copyReportBtn" class="btn btn-sm" disabled>📋 ანგარიშის კოპირება</button>
+      </div>
+    </header>
+
+    <details class="card help"><summary>გამოყენების ინსტრუქცია</summary>
+      <p>ჩაწერეთ 30–60 წამის ბუნებრივი მეტყველება Thetis-ში, გამორთული TX EQ, CFC და COMP ფუნქციებით. აირჩიეთ WAV ფაილი და შეამოწმეთ შემოთავაზებული EQ და CFC პარამეტრები.</p>
+      <p>შედეგები საორიენტაციოა; ხელით გადაიტანეთ პარამეტრები Thetis-ში, შეამოწმეთ გადაცემის ხარისხი და ALC დაბალი სიმძლავრით. ESSB ცხრილი საცდელი საწყისი პროფილია. ჩანაწერები ბრაუზერში მუშავდება და სერვერზე არ იტვირთება.</p>
+    </details>
+    <!-- File & Parameters -->
+    <div class="grid-top">
+      <div class="card">
+        <div class="card-title">
+          <span>1. აუდიო ფაილის ან ფოლდერის არჩევა</span>
+        </div>
+
+        <div class="btn-row">
+          <label class="btn btn-primary" for="folderInput">📁 ფოლდერის არჩევა</label>
+          <input id="folderInput" type="file" webkitdirectory directory multiple accept=".wav,audio/wav">
+
+          <label class="btn" for="fileInput">🎵 WAV ფაილის არჩევა</label>
+          <input id="fileInput" type="file" accept=".wav,audio/wav">
+        </div>
+
+        <div id="dropzone" class="dropzone">
+          ჩააგდე ნებისმიერი <strong>.wav</strong> ფაილი აქ (Drag &amp; Drop) ან აირჩიე ზედა ღილაკებით
+        </div>
+
+        <div id="folderListWrap" class="folder-list-wrap">
+          <label for="folderSelect">ფოლდერში ნაპოვნი WAV ფაილები (<span id="folderCount">0</span>):</label>
+          <select id="folderSelect"></select>
+        </div>
+
+        <div id="fileMeta" class="file-meta"></div>
+        <div class="hint">
+          შენიშვნა: ბრაუზერის უსაფრთხოების გამო ლოკალური გზა (Path) ავტომატურად არ იხსნება — ფოლდერის არჩევის შემდეგ შეგიძლიათ აირჩიოთ ნებისმიერი სახელის .wav ფაილი.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>2. პარამეტრები (V4)</span>
+          <button id="recalcBtn" class="btn btn-sm" disabled>↻ გადათვლა</button>
+        </div>
+
+        <div class="params-grid">
+          <div class="field">
+            <label for="fLow">f_low (Hz)</label>
+            <input id="fLow" type="number" min="20" max="2000" step="10" value="100">
+          </div>
+          <div class="field">
+            <label for="fHigh">f_high (Hz)</label>
+            <input id="fHigh" type="number" min="200" max="20000" step="50" value="3000">
+          </div>
+          <div class="field">
+            <label for="strength">კორექციის სიძლიერე (0..1)</label>
+            <input id="strength" type="number" min="0" max="1" step="0.05" value="0.65">
+          </div>
+          <div class="field">
+            <label for="preComp">CFC Pre-Comp (dB, 0..6)</label>
+            <input id="preComp" type="number" min="0" max="6" step="1" value="2">
+          </div>
+        </div>
+        <div class="hint">
+          პარამეტრების შეცვლისას შედეგები ავტომატურად გადაითვლება. ESSB-სთვის რეკომენდებულია: <code>f_low = 60</code>, <code>f_high = 4000</code>.
+        </div>
+      </div>
+    </div>
+
+    <div id="alerts" class="alerts"></div>
+
+    <!-- Results Section -->
+    <div id="results" class="hidden">
+      <div class="stats-bar">
+        <div class="stat">
+          <div class="stat-label">Active Frames</div>
+          <div class="stat-value" id="statFrames">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Sample Rate (fs)</div>
+          <div class="stat-value" id="statFs">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">სამიზნიდან გადახრა (RMS)</div>
+          <div class="stat-value" id="statRms">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">EQ მაქს. აწევა</div>
+          <div class="stat-value" id="statMaxBoost">—</div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="charts-grid">
+        <div class="card">
+          <div class="card-title">
+            <span>მეტყველების სპექტრი (LTAS)</span>
+            <div class="legend">
+              <span class="legend-item"><span class="swatch" style="background:#3b82f6;"></span>მანამდე</span>
+              <span class="legend-item"><span class="swatch" style="background:#22c55e;"></span>შემდეგ (გათვლილი)</span>
+              <span class="legend-item"><span class="swatch" style="background:#ef4444;border-top:2px dashed #ef4444;height:0;"></span>სამიზნე</span>
+            </div>
+          </div>
+          <div class="canvas-wrap"><canvas id="spectrumCanvas"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>EQ კორექცია (10-Band RBJ Peaking)</span>
+            <div class="legend">
+              <span class="legend-item"><span class="swatch" style="background:#ef4444;border-top:2px dashed #ef4444;height:0;"></span>სასურველი</span>
+              <span class="legend-item"><span class="swatch" style="background:#f8fafc;"></span>EQ ჯამური</span>
+              <span class="legend-item"><span class="swatch-dot" style="background:#3b82f6;"></span>ზოლები (f0)</span>
+            </div>
+          </div>
+          <div class="canvas-wrap"><canvas id="eqCanvas"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Tables -->
+      <div class="tables-grid">
+        <div class="card">
+          <div class="card-title"><span>TX 10-Band EQ</span></div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Band</th>
+                  <th>f0 (Hz)</th>
+                  <th>Gain (dB)</th>
+                  <th>Q</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="eqTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>CFC (EQ-ის შედეგის მიხედვით)</span></div>
+          <div class="kpi-strip">
+            <div class="kpi-pill"><span>Pre-Comp:</span><strong id="cfcPreOut">—</strong></div>
+            <div class="kpi-pill"><span>Post-EQ Gain:</span><strong id="cfcGainOut">—</strong></div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Band</th>
+                  <th>f0 (Hz)</th>
+                  <th>Comp (dB)</th>
+                  <th>Post (dB)</th>
+                  <th>EQ</th>
+                </tr>
+              </thead>
+              <tbody id="cfcTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>ESSB CFC (საცდელი ცხრილი)</span></div>
+          <div class="kpi-strip">
+            <div class="kpi-pill"><span>TX Filter:</span><strong id="essbFilterOut">—</strong></div>
+            <div class="kpi-pill"><span>Pre-Comp:</span><strong id="essbPreOut">—</strong></div>
+            <div class="kpi-pill"><span>Post-EQ Gain:</span><strong id="essbGainOut">—</strong></div>
+          </div>
+          <div id="essbNote" class="alert alert-info hidden" style="margin-bottom:10px;padding:7px 10px;font-size:0.78rem;"></div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Band</th>
+                  <th>f0 (Hz)</th>
+                  <th>Comp (dB)</th>
+                  <th>Post (dB)</th>
+                </tr>
+              </thead>
+              <tbody id="essbTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">4L³ RF LAB – GEORGIA · 4L4CR · 4L0VE · 4L7ZS</div>
+  </div>
+
+  <script>
+    "use strict";
+
+    // --- State ---
+    let currentAudio = null; // { samples: Float64Array, fs: number, name: string, relPath: string, duration: number, maxAbs: number }
+    let folderFiles = [];
+    let lastReportText = "";
+    let lastResult = null;
+
+    // --- DOM ---
+    const el = {
+      folderInput: document.getElementById("folderInput"),
+      fileInput: document.getElementById("fileInput"),
+      dropzone: document.getElementById("dropzone"),
+      folderListWrap: document.getElementById("folderListWrap"),
+      folderCount: document.getElementById("folderCount"),
+      folderSelect: document.getElementById("folderSelect"),
+      fileMeta: document.getElementById("fileMeta"),
+      fLow: document.getElementById("fLow"),
+      fHigh: document.getElementById("fHigh"),
+      strength: document.getElementById("strength"),
+      preComp: document.getElementById("preComp"),
+      recalcBtn: document.getElementById("recalcBtn"),
+      copyReportBtn: document.getElementById("copyReportBtn"),
+      alerts: document.getElementById("alerts"),
+      results: document.getElementById("results"),
+      statFrames: document.getElementById("statFrames"),
+      statFs: document.getElementById("statFs"),
+      statRms: document.getElementById("statRms"),
+      statMaxBoost: document.getElementById("statMaxBoost"),
+      spectrumCanvas: document.getElementById("spectrumCanvas"),
+      eqCanvas: document.getElementById("eqCanvas"),
+      eqTableBody: document.getElementById("eqTableBody"),
+      cfcPreOut: document.getElementById("cfcPreOut"),
+      cfcGainOut: document.getElementById("cfcGainOut"),
+      cfcTableBody: document.getElementById("cfcTableBody"),
+      essbFilterOut: document.getElementById("essbFilterOut"),
+      essbPreOut: document.getElementById("essbPreOut"),
+      essbGainOut: document.getElementById("essbGainOut"),
+      essbNote: document.getElementById("essbNote"),
+      essbTableBody: document.getElementById("essbTableBody"),
+    };
+
+    // --- Utility Math ---
+    function clamp(v, lo, hi) {
+      return Math.max(lo, Math.min(hi, v));
+    }
+
+    function nextPow2(n) {
+      let p = 1;
+      while (p < n) p <<= 1;
+      return p;
+    }
+
+    function median(arr) {
+      const s = Array.from(arr).sort((a, b) => a - b);
+      const n = s.length;
+      if (n === 0) return 0;
+      const mid = Math.floor(n / 2);
+      return n % 2 ? s[mid] : 0.5 * (s[mid - 1] + s[mid]);
+    }
+
+    function mean(arr) {
+      let sum = 0;
+      for (let i = 0; i < arr.length; i++) sum += arr[i];
+      return arr.length ? sum / arr.length : 0;
+    }
+
+    function interp1(xs, ys, x) {
+      const n = xs.length;
+      if (x <= xs[0]) return ys[0];
+      if (x >= xs[n - 1]) return ys[n - 1];
+      let lo = 0, hi = n - 1;
+      while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        if (xs[mid] <= x) lo = mid;
+        else hi = mid;
+      }
+      const t = (x - xs[lo]) / (xs[hi] - xs[lo]);
+      return ys[lo] + t * (ys[hi] - ys[lo]);
+    }
+
+    function logspace(a, b, n) {
+      const la = Math.log10(a);
+      const lb = Math.log10(b);
+      const out = new Float64Array(n);
+      for (let i = 0; i < n; i++) {
+        out[i] = Math.pow(10, la + (lb - la) * (i / (n - 1)));
+      }
+      return out;
+    }
+
+    // In-place iterative Radix-2 Cooley-Tukey FFT
+    function fftInPlace(re, im) {
+      const n = re.length;
+      for (let i = 1, j = 0; i < n; i++) {
+        let bit = n >> 1;
+        for (; j & bit; bit >>= 1) j ^= bit;
+        j ^= bit;
+        if (i < j) {
+          let tmp = re[i]; re[i] = re[j]; re[j] = tmp;
+          tmp = im[i]; im[i] = im[j]; im[j] = tmp;
+        }
+      }
+      for (let len = 2; len <= n; len <<= 1) {
+        const ang = (-2 * Math.PI) / len;
+        const wlenRe = Math.cos(ang);
+        const wlenIm = Math.sin(ang);
+        const half = len >> 1;
+        for (let i = 0; i < n; i += len) {
+          let wRe = 1, wIm = 0;
+          for (let j = 0; j < half; j++) {
+            const uRe = re[i + j];
+            const uIm = im[i + j];
+            const vRe = re[i + j + half] * wRe - im[i + j + half] * wIm;
+            const vIm = re[i + j + half] * wIm + im[i + j + half] * wRe;
+            re[i + j] = uRe + vRe;
+            im[i + j] = uIm + vIm;
+            re[i + j + half] = uRe - vRe;
+            im[i + j + half] = uIm - vIm;
+            const nxtRe = wRe * wlenRe - wIm * wlenIm;
+            wIm = wRe * wlenIm + wIm * wlenRe;
+            wRe = nxtRe;
+          }
+        }
+      }
+    }
+
+    // RBJ Peaking Filter magnitude response (dB) at frequencies fg
+    function rbjPeakingDb(fg, fs, fc, g, q) {
+      const A = Math.pow(10, g / 40);
+      const w0 = (2 * Math.PI * fc) / fs;
+      const alpha = Math.sin(w0) / (2 * q);
+      const c0 = -2 * Math.cos(w0);
+
+      const b0 = 1 + alpha * A;
+      const b1 = c0;
+      const b2 = 1 - alpha * A;
+      const a0 = 1 + alpha / A;
+      const a1 = c0;
+      const a2 = 1 - alpha / A;
+
+      const out = new Float64Array(fg.length);
+      for (let i = 0; i < fg.length; i++) {
+        const w = (2 * Math.PI * fg[i]) / fs;
+        const c1 = Math.cos(w), s1 = -Math.sin(w);
+        const c2 = Math.cos(2 * w), s2 = -Math.sin(2 * w);
+
+        const nr = b0 + b1 * c1 + b2 * c2;
+        const ni = b1 * s1 + b2 * s2;
+        const dr = a0 + a1 * c1 + a2 * c2;
+        const di = a1 * s1 + a2 * s2;
+
+        const mag = Math.sqrt((nr * nr + ni * ni) / (dr * dr + di * di + 1e-30));
+        out[i] = 20 * Math.log10(mag + 1e-30);
+      }
+      return out;
+    }
+
+    // --- Alerts ---
+    function setAlerts(items) {
+      el.alerts.innerHTML = "";
+      for (const item of items) {
+        const div = document.createElement("div");
+        div.className = `alert alert-${item.type}`;
+        div.textContent = item.msg;
+        el.alerts.appendChild(div);
+      }
+    }
+
+    // --- Audio Loading ---
+    async function loadWavFile(file) {
+      setAlerts([]);
+      currentAudio = null; lastResult = null; lastReportText = "";
+      el.results.classList.add("hidden"); el.copyReportBtn.disabled = true; el.recalcBtn.disabled = true; el.fileMeta.style.display = "none";
+      try {
+        const arrayBuf = await file.arrayBuffer();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) {
+          throw new Error("ბრაუზერს არ აქვს Web Audio API-ს მხარდაჭერა.");
+        }
+        const ctx = new AudioCtx();
+        const audioBuf = await ctx.decodeAudioData(arrayBuf.slice(0));
+        const fs = audioBuf.sampleRate;
+        const ch = audioBuf.numberOfChannels;
+        const len = audioBuf.length;
+
+        const mono = new Float64Array(len);
+        for (let c = 0; c < ch; c++) {
+          const data = audioBuf.getChannelData(c);
+          for (let i = 0; i < len; i++) {
+            mono[i] += data[i];
+          }
+        }
+        if (ch > 1) {
+          for (let i = 0; i < len; i++) mono[i] /= ch;
+        }
+
+        let maxAbs = 0;
+        let dcSum = 0;
+        for (let i = 0; i < len; i++) {
+          const a = Math.abs(mono[i]);
+          if (a > maxAbs) maxAbs = a;
+          dcSum += mono[i];
+        }
+        const dcMean = dcSum / Math.max(1, len);
+        for (let i = 0; i < len; i++) mono[i] -= dcMean;
+
+        await ctx.close();
+
+        const relPath = file.webkitRelativePath || "";
+        currentAudio = {
+          samples: mono,
+          fs,
+          name: file.name,
+          relPath,
+          duration: len / fs,
+          maxAbs
+        };
+
+        el.fileMeta.style.display = "block";
+        el.fileMeta.innerHTML =
+          `<strong>ფაილი:</strong> ${escapeHtml(file.name)}` +
+          (relPath ? `<br><strong>Path:</strong> ${escapeHtml(relPath)}` : "") +
+          `<br><strong>fs:</strong> ${fs} Hz &nbsp;|&nbsp; <strong>ხანგრძლივობა:</strong> ${(len / fs).toFixed(2)} წმ &nbsp;|&nbsp; <strong>არხები:</strong> ${ch} → Mono &nbsp;|&nbsp; <strong>Peak:</strong> ${maxAbs.toFixed(3)}`;
+
+        el.recalcBtn.disabled = false;
+        runAnalysis();
+      } catch (err) {
+        setAlerts([{ type: "error", msg: `ფაილის წაკითხვა ვერ მოხერხდა: ${err.message}` }]);
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // --- Core V4 Algorithm ---
+    function runAnalysis() {
+      if (!currentAudio) return;
+      lastResult = null; lastReportText = ""; el.results.classList.add("hidden"); el.copyReportBtn.disabled = true;
+
+      const alerts = [];
+      const x = currentAudio.samples;
+      const fs = currentAudio.fs;
+
+      const f_low = parseFloat(el.fLow.value);
+      const f_high = parseFloat(el.fHigh.value);
+      let strength = parseFloat(el.strength.value);
+      let pre_comp = parseInt(el.preComp.value, 10);
+
+      if (isNaN(f_low) || isNaN(f_high) || f_low <= 0 || f_high <= 2 * f_low) {
+        setAlerts([{ type: "error", msg: "f_high უნდა იყოს 2 * f_low-ზე მეტი (და f_low > 0)!" }]);
+        return;
+      }
+      if (isNaN(strength)) strength = 0.65;
+      strength = clamp(strength, 0, 1);
+      if (isNaN(pre_comp)) pre_comp = 2;
+      pre_comp = clamp(Math.round(pre_comp), 0, 6);
+
+      if (currentAudio.maxAbs < 0.001) { setAlerts([{type:"error",msg:"ჩანაწერი ზედმეტად ჩუმია."}]); return; }
+      if (currentAudio.maxAbs > 0.99) {
+        alerts.push({
+          type: "warn",
+          msg: "გაფრთხილება: ჩანაწერი clip-შია (max(|x|) > 0.99), დააკელით Mic Gain და ხელახლა ჩაწერეთ!"
+        });
+      }
+
+      // 1. Frames
+      const win_len = Math.round(0.064 * fs);
+      const hop_len = Math.round(win_len / 2);
+      const n_frames = Math.floor((x.length - win_len) / hop_len) + 1;
+      if (n_frames < 30) {
+        alerts.push({
+          type: "error",
+          msg: `ჩანაწერი მოკლეა (n_frames = ${n_frames} < 30), ჩაწერეთ 30-60 წამი.`
+        });
+        setAlerts(alerts);
+        el.results.classList.add("hidden");
+        return;
+      }
+
+      // 2. Active frames (VAD)
+      const level = new Float64Array(n_frames);
+      for (let i = 0; i < n_frames; i++) {
+        const start = i * hop_len;
+        let sumSq = 0;
+        for (let j = 0; j < win_len; j++) {
+          const v = x[start + j];
+          sumSq += v * v;
+        }
+        level[i] = 10 * Math.log10(sumSq / win_len + 1e-12);
+      }
+      const sorted = Array.from(level).sort((a, b) => a - b);
+      const p10 = sorted[Math.max(0, Math.round(0.10 * n_frames) - 1)];
+      const p95 = sorted[Math.max(0, Math.round(0.95 * n_frames) - 1)];
+      const thr1 = Math.max(p95 - 30, p10 + 10);
+
+      let activeIdx = [];
+      for (let i = 0; i < n_frames; i++) {
+        if (level[i] > thr1) activeIdx.push(i);
+      }
+      if (activeIdx.length < 10) {
+        alerts.push({
+          type: "warn",
+          msg: "გაფრთხილება: პაუზა/ხმაური ცუდად ირჩევა, ვიყენებ ხმამაღალ კადრებს (level > p95 - 20)."
+        });
+        activeIdx = [];
+        const thr2 = p95 - 20;
+        for (let i = 0; i < n_frames; i++) {
+          if (level[i] > thr2) activeIdx.push(i);
+        }
+      }
+      if (activeIdx.length === 0) {
+        alerts.push({ type: "error", msg: "აქტიური მეტყველება ვერ მოიძებნა." });
+        setAlerts(alerts);
+        return;
+      }
+
+      // 3. LTAS
+      const nfft = nextPow2(win_len);
+      const half = nfft / 2 + 1;
+      const hann = new Float64Array(win_len);
+      let hannSqSum = 0;
+      for (let i = 0; i < win_len; i++) {
+        const w = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (win_len - 1));
+        hann[i] = w;
+        hannSqSum += w * w;
+      }
+
+      const psd = new Float64Array(half);
+      const re = new Float64Array(nfft);
+      const im = new Float64Array(nfft);
+
+      for (const fi of activeIdx) {
+        const start = fi * hop_len;
+        re.fill(0);
+        im.fill(0);
+        for (let j = 0; j < win_len; j++) {
+          re[j] = x[start + j] * hann[j];
+        }
+        fftInPlace(re, im);
+        for (let k = 0; k < half; k++) {
+          psd[k] += (re[k] * re[k] + im[k] * im[k]) / hannSqSum;
+        }
+      }
+      for (let k = 0; k < half; k++) psd[k] /= activeIdx.length;
+
+      const freqs = new Float64Array(half);
+      for (let k = 0; k < half; k++) freqs[k] = (k * fs) / nfft;
+
+      // 1/3 octave smoothing on 240-point log grid
+      const f_top = Math.min(f_high, fs / 2 - 100);
+      const ng = 240;
+      const fg = logspace(f_low, f_top, ng);
+      const ltas = new Float64Array(ng);
+      const fLoMul = Math.pow(2, -1 / 6);
+      const fHiMul = Math.pow(2, 1 / 6);
+
+      for (let i = 0; i < ng; i++) {
+        const f1 = fg[i] * fLoMul;
+        const f2 = fg[i] * fHiMul;
+        let sum = 0, cnt = 0;
+        for (let k = 0; k < half; k++) {
+          if (freqs[k] >= f1 && freqs[k] <= f2) {
+            sum += psd[k];
+            cnt++;
+          }
+        }
+        const p = cnt > 0 ? sum / cnt : interp1(freqs, psd, fg[i]);
+        ltas[i] = 10 * Math.log10(p + 1e-15);
+      }
+
+      // 4. Target curve
+      const ft = [60, 100, 200, 300, 500, 1000, 2000, 2700, 3000, 4000];
+      const dt = [-20, -12, -2, 0, 0, -4, -7, -8, -10, -16];
+      const log2ft = ft.map(v => Math.log2(v));
+
+      const target = new Float64Array(ng);
+      const midDiffs = [];
+      for (let i = 0; i < ng; i++) {
+        const fx = clamp(fg[i], 60, 4000);
+        target[i] = interp1(log2ft, dt, Math.log2(fx));
+        if (fg[i] >= 300 && fg[i] <= 2700) {
+          midDiffs.push(ltas[i] - target[i]);
+        }
+      }
+      if (midDiffs.length === 0) {
+        for (let i = 0; i < ng; i++) midDiffs.push(ltas[i] - target[i]);
+      }
+      const offset = median(midDiffs);
+      for (let i = 0; i < ng; i++) target[i] += offset;
+
+      // 5. Desired correction
+      const desired = new Float64Array(ng);
+      for (let i = 0; i < ng; i++) {
+        const err = target[i] - ltas[i];
+        let d = strength * Math.sign(err) * Math.max(Math.abs(err) - 1, 0);
+        d = clamp(d, -6, 4);
+        if (fg[i] < 150) d = Math.min(d, 0);
+        if (fg[i] > 0.9 * f_top) d = Math.min(d, 1);
+        desired[i] = d;
+      }
+
+      // 6. 10-band joint RBJ peaking filter fit
+      const n_bands = 10;
+      const f0 = Array.from(logspace(f_low, f_top, n_bands)).map(v => Math.round(v));
+      const oct = Math.log2(f_top / f_low) / (n_bands - 1);
+      const N = 1.3 * oct;
+      const Qv = Math.round((10 * Math.sqrt(Math.pow(2, N))) / (Math.pow(2, N) - 1)) / 10;
+      const Q = Array(n_bands).fill(Qv);
+
+      const B = Array.from({ length: n_bands }, (_, k) => {
+        const r = rbjPeakingDb(fg, fs, f0[k], 3, Q[k]);
+        for (let i = 0; i < ng; i++) r[i] /= 3;
+        return r;
+      });
+
+      const lo_lim = Array(n_bands).fill(-6);
+      const up_lim = f0.map(f => (f < 150 ? 0 : f > 0.9 * f_top ? 1 : 4));
+
+      // H = B'*B + 0.5*I + 2.0*(D'*D)
+      const H = Array.from({ length: n_bands }, () => new Float64Array(n_bands));
+      const b = new Float64Array(n_bands);
+      for (let j = 0; j < n_bands; j++) {
+        let bs = 0;
+        for (let i = 0; i < ng; i++) bs += B[j][i] * desired[i];
+        b[j] = bs;
+        for (let k = 0; k < n_bands; k++) {
+          let s = 0;
+          for (let i = 0; i < ng; i++) s += B[j][i] * B[k][i];
+          H[j][k] = s;
+        }
+        H[j][j] += 0.5;
+      }
+      // Add 2.0 * (D'*D)
+      for (let k = 0; k < n_bands - 1; k++) {
+        H[k][k] += 2.0;
+        H[k + 1][k + 1] += 2.0;
+        H[k][k + 1] -= 2.0;
+        H[k + 1][k] -= 2.0;
+      }
+
+      // Box-constrained Gauss-Seidel (500 iterations)
+      const g = new Float64Array(n_bands);
+      for (let it = 0; it < 500; it++) {
+        for (let k = 0; k < n_bands; k++) {
+          let r = b[k];
+          for (let j = 0; j < n_bands; j++) {
+            if (j !== k) r -= H[k][j] * g[j];
+          }
+          g[k] = clamp(r / H[k][k], lo_lim[k], up_lim[k]);
+        }
+      }
+      const gain_db = Array.from(g).map(v => Math.round(v));
+
+      const eq_resp = new Float64Array(ng);
+      for (let k = 0; k < n_bands; k++) {
+        const pk = rbjPeakingDb(fg, fs, f0[k], gain_db[k], Q[k]);
+        for (let i = 0; i < ng; i++) eq_resp[i] += pk[i];
+      }
+      const after = new Float64Array(ng);
+      let maxEqBoost = -Infinity;
+      for (let i = 0; i < ng; i++) {
+        after[i] = ltas[i] + eq_resp[i];
+        if (eq_resp[i] > maxEqBoost) maxEqBoost = eq_resp[i];
+      }
+
+      // RMS deviation (mean-removed)
+      const e1 = new Float64Array(ng);
+      const e2 = new Float64Array(ng);
+      for (let i = 0; i < ng; i++) {
+        e1[i] = ltas[i] - target[i];
+        e2[i] = after[i] - target[i];
+      }
+      const m1 = mean(e1), m2 = mean(e2);
+      let s1 = 0, s2 = 0;
+      for (let i = 0; i < ng; i++) {
+        const d1 = e1[i] - m1, d2 = e2[i] - m2;
+        s1 += d1 * d1;
+        s2 += d2 * d2;
+      }
+      const rmsBefore = Math.sqrt(s1 / ng);
+      const rmsAfter = Math.sqrt(s2 / ng);
+
+      // 9. CFC
+      const comp = gain_db.map((gd, k) => {
+        let c = Math.round(clamp(1 + 0.5 * gd, 0, 3));
+        if (f0[k] < 150) c = 0;
+        if (f0[k] > 0.9 * f_top) c = Math.min(c, 1);
+        return c;
+      });
+      const medComp = median(comp);
+      const post_band = comp.map((c, k) => {
+        let p = -Math.trunc((c - medComp) / 2);
+        if (f0[k] < 150) p = Math.min(p, 0);
+        return p;
+      });
+      const post_gain = -Math.round(pre_comp + medComp);
+
+      // 10. ESSB CFC
+      const essb_f = [60, 96, 153, 243, 388, 619, 986, 1573, 2508, 4000];
+      const essb_comp = [2, 3, 4, 3, 2, 2, 2, 3, 4, 4];
+      const essb_post = [-2, 1, 1, 0, -1, -1, 0, 0, 1, 2];
+      const essb_pre = 3;
+      const log2essb = essb_f.map(v => Math.log2(v));
+
+      const e_comp = f0.map(f => Math.round(interp1(log2essb, essb_comp, Math.log2(clamp(f, 60, 4000)))));
+      const e_post = f0.map(f => Math.round(interp1(log2essb, essb_post, Math.log2(clamp(f, 60, 4000)))));
+      const e_gain = -Math.round(essb_pre + mean(e_comp));
+
+      lastResult = {
+        fg, f_low, f_top, ltas, after, target, desired, eq_resp,
+        f0, gain_db, Q, comp, post_band, post_gain, pre_comp,
+        e_comp, e_post, e_gain, essb_pre,
+        activeCount: activeIdx.length, n_frames, fs, rmsBefore, rmsAfter, maxEqBoost
+      };
+
+      // Update UI
+      setAlerts(alerts);
+      el.results.classList.remove("hidden");
+      el.copyReportBtn.disabled = false;
+
+      el.statFrames.textContent = `${activeIdx.length} / ${n_frames}`;
+      el.statFs.textContent = `${fs} Hz`;
+      el.statRms.textContent = `${rmsBefore.toFixed(1)} → ${rmsAfter.toFixed(1)} dB`;
+      el.statMaxBoost.textContent = `${maxEqBoost >= 0 ? "+" : ""}${maxEqBoost.toFixed(1)} dB`;
+
+      // EQ Table
+      el.eqTableBody.innerHTML = f0.map((f, k) => {
+        const gd = gain_db[k];
+        const act = gd < 0 ? "CUT" : gd > 0 ? "BOOST" : "HOLD";
+        const cls = gd < 0 ? "act-cut" : gd > 0 ? "act-boost" : "act-hold";
+        return `<tr>
+          <td>${k + 1}</td>
+          <td>${f}</td>
+          <td>${gd >= 0 ? "+" : ""}${gd}</td>
+          <td>${Q[k].toFixed(1)}</td>
+          <td class="${cls}">${act}</td>
+        </tr>`;
+      }).join("");
+
+      // CFC Table
+      el.cfcPreOut.textContent = `${pre_comp} dB`;
+      el.cfcGainOut.textContent = `${post_gain >= 0 ? "+" : ""}${post_gain} dB`;
+      el.cfcTableBody.innerHTML = f0.map((f, k) => {
+        const pb = post_band[k];
+        const gd = gain_db[k];
+        return `<tr>
+          <td>${k + 1}</td>
+          <td>${f}</td>
+          <td>${comp[k]}</td>
+          <td>${pb >= 0 ? "+" : ""}${pb}</td>
+          <td>${gd >= 0 ? "+" : ""}${gd}</td>
+        </tr>`;
+      }).join("");
+
+      // ESSB Table
+      el.essbFilterOut.textContent = `${Math.round(f_low)}–${Math.round(f_top)} Hz`;
+      el.essbPreOut.textContent = `${essb_pre} dB`;
+      el.essbGainOut.textContent = `${e_gain >= 0 ? "+" : ""}${e_gain} dB`;
+      if (f_low > 100 || f_top < 3500) {
+        el.essbNote.textContent = "შენიშვნა: ESSB-სთვის გაუშვით f_low = 60, f_high = 4000.";
+        el.essbNote.classList.remove("hidden");
+      } else {
+        el.essbNote.classList.add("hidden");
+      }
+      el.essbTableBody.innerHTML = f0.map((f, k) => {
+        const ep = e_post[k];
+        return `<tr>
+          <td>${k + 1}</td>
+          <td>${f}</td>
+          <td>${e_comp[k]}</td>
+          <td>${ep >= 0 ? "+" : ""}${ep}</td>
+        </tr>`;
+      }).join("");
+
+      buildReportText();
+      drawCharts();
+    }
+
+    function buildReportText() {
+      const r = lastResult;
+      if (!r) return;
+      const lines = [];
+      lines.push(`=== Thetis TX EQ + CFC Advisor V4 ===`);
+      lines.push(`File: ${currentAudio.name}${currentAudio.relPath ? " (" + currentAudio.relPath + ")" : ""}`);
+      lines.push(`Active frames: ${r.activeCount} / ${r.n_frames} | fs = ${r.fs} Hz`);
+      lines.push(`RMS deviation: ${r.rmsBefore.toFixed(1)} dB -> ${r.rmsAfter.toFixed(1)} dB | Max EQ boost: ${r.maxEqBoost >= 0 ? "+" : ""}${r.maxEqBoost.toFixed(1)} dB`);
+      lines.push("");
+      lines.push("TX 10-Band EQ:");
+      lines.push("Band |  f0 (Hz) | Gain(dB) |   Q | Action");
+      for (let k = 0; k < 10; k++) {
+        const gd = r.gain_db[k];
+        const act = gd < 0 ? "CUT" : gd > 0 ? "BOOST" : "HOLD";
+        lines.push(`${String(k + 1).padStart(4)} | ${String(r.f0[k]).padStart(8)} | ${(gd >= 0 ? "+" : "") + gd}`.padEnd(28) + ` | ${r.Q[k].toFixed(1)} | ${act}`);
+      }
+      lines.push("");
+      lines.push(`CFC: Pre-Comp = ${r.pre_comp} dB | Post-EQ Gain = ${r.post_gain >= 0 ? "+" : ""}${r.post_gain} dB`);
+      lines.push("Band |  f0 (Hz) | Comp(dB) | Post(dB) | EQ");
+      for (let k = 0; k < 10; k++) {
+        const pb = r.post_band[k];
+        const gd = r.gain_db[k];
+        lines.push(`${String(k + 1).padStart(4)} | ${String(r.f0[k]).padStart(8)} | ${String(r.comp[k]).padStart(8)} | ${((pb >= 0 ? "+" : "") + pb).padStart(8)} | ${gd >= 0 ? "+" : ""}${gd}`);
+      }
+      lines.push("");
+      lines.push(`ESSB CFC (${Math.round(r.f_low)}-${Math.round(r.f_top)} Hz): Pre-Comp = ${r.essb_pre} dB | Post-EQ Gain = ${r.e_gain >= 0 ? "+" : ""}${r.e_gain} dB`);
+      lines.push("Band |  f0 (Hz) | Comp(dB) | Post(dB)");
+      for (let k = 0; k < 10; k++) {
+        const ep = r.e_post[k];
+        lines.push(`${String(k + 1).padStart(4)} | ${String(r.f0[k]).padStart(8)} | ${String(r.e_comp[k]).padStart(8)} | ${((ep >= 0 ? "+" : "") + ep).padStart(8)}`);
+      }
+      lastReportText = lines.join("\n");
+    }
+
+    // --- Canvas Charts ---
+    function prepCanvas(canvas) {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(200, Math.floor(rect.height * dpr));
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: rect.width, h: rect.height };
+    }
+
+    function drawLogGrid(ctx, pad, w, h, fMin, fMax, yMin, yMax, yStep, yLabel) {
+      const pw = w - pad.left - pad.right;
+      const ph = h - pad.top - pad.bottom;
+      const lMin = Math.log10(fMin);
+      const lMax = Math.log10(fMax);
+
+      const xOf = f => pad.left + ((Math.log10(f) - lMin) / (lMax - lMin)) * pw;
+      const yOf = y => pad.top + ((yMax - y) / (yMax - yMin)) * ph;
+
+      ctx.strokeStyle = "#1f2a3a";
+      ctx.lineWidth = 1;
+      ctx.fillStyle = "#8ea0b5";
+      ctx.font = "11px " + getComputedStyle(document.body).fontFamily;
+
+      // Vertical log ticks
+      const ticks = [60, 100, 150, 200, 300, 500, 700, 1000, 1500, 2000, 3000, 4000, 6000, 8000, 10000];
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      for (const t of ticks) {
+        if (t < fMin || t > fMax) continue;
+        const x = xOf(t);
+        ctx.beginPath();
+        ctx.moveTo(x, pad.top);
+        ctx.lineTo(x, pad.top + ph);
+        ctx.stroke();
+        const lbl = t >= 1000 ? `${t / 1000}k` : `${t}`;
+        ctx.fillText(lbl, x, pad.top + ph + 6);
+      }
+
+      // Horizontal ticks
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      const startY = Math.ceil(yMin / yStep) * yStep;
+      for (let y = startY; y <= yMax + 1e-6; y += yStep) {
+        const py = yOf(y);
+        ctx.beginPath();
+        ctx.strokeStyle = y === 0 ? "#384b66" : "#1f2a3a";
+        ctx.moveTo(pad.left, py);
+        ctx.lineTo(pad.left + pw, py);
+        ctx.stroke();
+        ctx.fillText(`${y}`, pad.left - 8, py);
+      }
+
+      // Border
+      ctx.strokeStyle = "#2b3a4f";
+      ctx.strokeRect(pad.left, pad.top, pw, ph);
+
+      // Axis labels
+      ctx.fillStyle = "#8ea0b5";
+      ctx.textAlign = "center";
+      ctx.fillText("Hz", pad.left + pw / 2, h - 8);
+      ctx.save();
+      ctx.translate(14, pad.top + ph / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText(yLabel, 0, 0);
+      ctx.restore();
+
+      return { xOf, yOf };
+    }
+
+    function drawLine(ctx, xs, ys, xOf, yOf, color, width, dash) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.setLineDash(dash || []);
+      ctx.beginPath();
+      for (let i = 0; i < xs.length; i++) {
+        const x = xOf(xs[i]);
+        const y = yOf(ys[i]);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawCharts() {
+      if (!lastResult) return;
+      const r = lastResult;
+      const pad = { left: 48, right: 16, top: 14, bottom: 34 };
+
+      // 1. Spectrum chart
+      {
+        const { ctx, w, h } = prepCanvas(el.spectrumCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        let yMin = Infinity, yMax = -Infinity;
+        for (let i = 0; i < r.fg.length; i++) {
+          yMin = Math.min(yMin, r.ltas[i], r.after[i], r.target[i]);
+          yMax = Math.max(yMax, r.ltas[i], r.after[i], r.target[i]);
+        }
+        yMin = Math.floor((yMin - 3) / 5) * 5;
+        yMax = Math.ceil((yMax + 3) / 5) * 5;
+
+        const { xOf, yOf } = drawLogGrid(ctx, pad, w, h, r.f_low, r.f_top, yMin, yMax, 5, "dB");
+        drawLine(ctx, r.fg, r.ltas, xOf, yOf, "#3b82f6", 1.8);
+        drawLine(ctx, r.fg, r.after, xOf, yOf, "#22c55e", 2.0);
+        drawLine(ctx, r.fg, r.target, xOf, yOf, "#ef4444", 1.6, [6, 4]);
+      }
+
+      // 2. EQ Correction chart
+      {
+        const { ctx, w, h } = prepCanvas(el.eqCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const { xOf, yOf } = drawLogGrid(ctx, pad, w, h, r.f_low, r.f_top, -8, 6, 2, "dB");
+        drawLine(ctx, r.fg, r.desired, xOf, yOf, "#ef4444", 1.6, [6, 4]);
+        drawLine(ctx, r.fg, r.eq_resp, xOf, yOf, "#f8fafc", 2.0);
+
+        for (let k = 0; k < r.f0.length; k++) {
+          const cx = xOf(r.f0[k]);
+          const cy = yOf(r.gain_db[k]);
+          ctx.beginPath();
+          ctx.arc(cx, cy, 4.5, 0, 2 * Math.PI);
+          ctx.fillStyle = "#3b82f6";
+          ctx.fill();
+          ctx.strokeStyle = "#0b0f14";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // --- Event Handlers ---
+    el.fileInput.addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) {
+        el.folderListWrap.style.display = "none";
+        loadWavFile(f);
+      }
+      e.target.value = "";
+    });
+
+    el.folderInput.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []).filter(f =>
+        /\.wav$/i.test(f.name) || f.type === "audio/wav" || f.type === "audio/x-wav"
+      );
+      if (files.length === 0) {
+        el.folderListWrap.style.display = "none";
+        setAlerts([{ type: "warn", msg: "არჩეულ ფოლდერში .wav ფაილები ვერ მოიძებნა." }]);
+        return;
+      }
+      files.sort((a, b) => (a.webkitRelativePath || a.name).localeCompare(b.webkitRelativePath || b.name));
+      folderFiles = files;
+      el.folderCount.textContent = String(files.length);
+      el.folderSelect.innerHTML = files.map((f, idx) =>
+        `<option value="${idx}">${escapeHtml(f.webkitRelativePath || f.name)}</option>`
+      ).join("");
+      el.folderListWrap.style.display = "block";
+      loadWavFile(files[0]);
+      e.target.value = "";
+    });
+
+    el.folderSelect.addEventListener("change", () => {
+      const idx = parseInt(el.folderSelect.value, 10);
+      if (folderFiles[idx]) loadWavFile(folderFiles[idx]);
+    });
+
+    // Drag & Drop
+    ["dragenter", "dragover"].forEach(ev => {
+      el.dropzone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        el.dropzone.classList.add("dragover");
+      });
+    });
+    ["dragleave", "drop"].forEach(ev => {
+      el.dropzone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        el.dropzone.classList.remove("dragover");
+      });
+    });
+    el.dropzone.addEventListener("drop", (e) => {
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) {
+        el.folderListWrap.style.display = "none";
+        loadWavFile(f);
+      }
+    });
+    el.dropzone.addEventListener("click", () => el.fileInput.click());
+
+    // Parameter recalculation
+    [el.fLow, el.fHigh, el.strength, el.preComp].forEach(inp => {
+      inp.addEventListener("change", () => { if (currentAudio) runAnalysis(); });
+    });
+    el.recalcBtn.addEventListener("click", () => { if (currentAudio) runAnalysis(); });
+
+    // Copy report (fallback-safe for local files / iframes)
+    el.copyReportBtn.addEventListener("click", () => {
+      if (!lastReportText) return;
+      const ta = document.createElement("textarea");
+      ta.value = lastReportText;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        const old = el.copyReportBtn.textContent;
+        el.copyReportBtn.textContent = "✅ დაკოპირდა!";
+        setTimeout(() => (el.copyReportBtn.textContent = old), 1600);
+      } catch (err) {
+        setAlerts([{ type: "warn", msg: "კოპირება ვერ მოხერხდა." }]);
+      }
+      document.body.removeChild(ta);
+    });
+
+    window.addEventListener("resize", () => {
+      if (lastResult) drawCharts();
+    });
+  </script>
+<script>
+(()=>{const translations = {"← კალკულატორებში დაბრუნება": "← Back to Calculators", "ჩანაწერი: სუფთა მიკროფონი (EQ, CFC, COMP გამორთული)": "Recording: unprocessed microphone (EQ, CFC, COMP off)", "ანგარიშის კოპირება": "Copy report", "აუდიო ფაილის ან ფოლდერის არჩევა": "Choose an audio file or folder", "ფოლდერის არჩევა": "Choose folder", "WAV ფაილის არჩევა": "Choose WAV file", "ჩააგდე ნებისმიერი": "Drop any", "ფაილი აქ (Drag & Drop) ან აირჩიე ზედა ღილაკებით": "file here (drag & drop), or use the buttons above", "ფოლდერში ნაპოვნი WAV ფაილები": "WAV files in the folder", "შენიშვნა: ბრაუზერის უსაფრთხოების გამო ლოკალური გზა (Path) ავტომატურად არ იხსნება — ფოლდერის არჩევის შემდეგ შეგიძლიათ აირჩიოთ ნებისმიერი სახელის .wav ფაილი.": "Browser security prevents automatically opening a local path. Choose a folder, then select any WAV file in it.", "პარამეტრები (V4)": "Parameters (V4)", "გადათვლა": "Recalculate", "კორექციის სიძლიერე (0..1)": "Correction strength (0..1)", "პარამეტრების შეცვლისას შედეგები ავტომატურად გადაითვლება. ESSB-სთვის რეკომენდებულია:": "Results recalculate automatically when parameters change. Suggested ESSB settings:", "სამიზნიდან გადახრა (RMS)": "RMS deviation from target", "EQ მაქს. აწევა": "Maximum EQ boost", "მეტყველების სპექტრი (LTAS)": "Speech spectrum (LTAS)", "მანამდე": "Before", "შემდეგ (გათვლილი)": "After (estimated)", "სამიზნე": "Target", "EQ კორექცია": "EQ correction", "სასურველი": "Desired", "EQ ჯამური": "Combined EQ", "ზოლები (f0)": "Bands (f0)", "CFC (EQ-ის შედეგის მიხედვით)": "CFC (from EQ results)", "ESSB CFC (საცდელი ცხრილი)": "ESSB CFC (experimental profile)", "ბრაუზერს არ აქვს Web Audio API-ს მხარდაჭერა.": "This browser does not support Web Audio API.", "ფაილი:": "File:", "ხანგრძლივობა:": "Duration:", "წმ": "s", "არხები:": "Channels:", "ფაილის წაკითხვა ვერ მოხერხდა:": "Could not read the file:", "f_high უნდა იყოს 2 * f_low-ზე მეტი (და f_low > 0)!": "f_high must exceed 2 × f_low (and f_low > 0)!", "გაფრთხილება: ჩანაწერი clip-შია (max(|x|) > 0.99), დააკელით Mic Gain და ხელახლა ჩაწერეთ!": "Warning: the recording is clipping (max(|x|) > 0.99). Reduce Mic Gain and record again.", "ჩანაწერი მოკლეა (n_frames =": "Recording is too short (n_frames =", "ჩაწერეთ 30-60 წამი.": "Record 30–60 seconds.", "გაფრთხილება: პაუზა/ხმაური ცუდად ირჩევა, ვიყენებ ხმამაღალ კადრებს (level > p95 - 20).": "Warning: speech and noise are not clearly separated; using louder frames (level > p95 - 20).", "აქტიური მეტყველება ვერ მოიძებნა.": "No active speech found.", "ჩანაწერი ზედმეტად ჩუმია.": "Recording is too quiet.", "შენიშვნა: ESSB-სთვის გაუშვით f_low = 60, f_high = 4000.": "For ESSB, try f_low = 60 and f_high = 4000.", "არჩეულ ფოლდერში .wav ფაილები ვერ მოიძებნა.": "No WAV files found in the selected folder.", "დაკოპირდა!": "Copied!", "კოპირება ვერ მოხერხდა.": "Could not copy.", "გამოყენების ინსტრუქცია": "How to use", "ჩაწერეთ 30–60 წამის ბუნებრივი მეტყველება Thetis-ში, გამორთული TX EQ, CFC და COMP ფუნქციებით. აირჩიეთ WAV ფაილი და შეამოწმეთ შემოთავაზებული EQ და CFC პარამეტრები.": "Record 30–60 seconds of natural speech in Thetis with TX EQ, CFC and COMP disabled. Select the WAV file and review the suggested EQ and CFC settings.", "შედეგები საორიენტაციოა; ხელით გადაიტანეთ პარამეტრები Thetis-ში, შეამოწმეთ გადაცემის ხარისხი და ALC დაბალი სიმძლავრით. ESSB ცხრილი საცდელი საწყისი პროფილია. ჩანაწერები ბრაუზერში მუშავდება და სერვერზე არ იტვირთება.": "Results are starting points. Enter them manually in Thetis and check signal quality and ALC at low power. The ESSB table is an experimental starting profile. Recordings are processed in your browser and never uploaded."};
+const pairs=Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
+const originals=new WeakMap();let lang='ka';
+try{lang=localStorage.getItem('thetisAdvisorLanguage')||'ka'}catch{}
+if(!['ka','en'].includes(lang))lang='ka';
+function render(root=document.body){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){if(!n.parentElement||n.parentElement.closest('script,style,.lang'))continue;let original=originals.get(n);if(original===undefined){original=n.nodeValue;originals.set(n,original)}let value=original;if(lang==='en')for(const [a,b] of pairs)value=value.split(a).join(b);if(n.nodeValue!==value)n.nodeValue=value}}
+function apply(){document.documentElement.lang=lang;document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));render()}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('thetisAdvisorLanguage',lang)}catch{}apply()}));
+new MutationObserver(()=>render()).observe(document.body,{childList:true,subtree:true});apply();
+})();
+</script>
+</body>
+</html>
