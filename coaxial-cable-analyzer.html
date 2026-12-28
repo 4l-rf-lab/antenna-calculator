@@ -31,4 +31,21 @@ $('error').textContent='';let r=powerCalc(a,L,p,s),wave=299.792458*m.v/100/f;let
 models.forEach((m,i)=>{let r=powerCalc(attenuation(m,f),L,p,s),tr=document.createElement('tr');if(sel.value===String(i))tr.classList.add('selected');[m.name+((m.metric&&f<100)||(m.k&&f<30)?' *':''),fmt(m.z,'Ω'),fmt(r.d),fmt(r.out),fmt(r.eff)].forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.append(td)});$('compare').append(tr)})}
 function language(){document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-lang]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.lang===lang)));sel.options[models.length].textContent=t('customName');run()}
 document.querySelectorAll('input').forEach(e=>e.addEventListener('input',run));sel.addEventListener('change',run);document.querySelectorAll('[data-f]').forEach(e=>e.addEventListener('click',()=>{$('f').value=e.dataset.f;run()}));document.querySelectorAll('[data-lang]').forEach(e=>e.addEventListener('click',()=>{lang=e.dataset.lang;try{localStorage.setItem('rfCoaxLanguage',lang)}catch{}language()}));language();
-</script></body></html>
+</script>
+<script>
+/* 4L RF LAB portal language handoff; no calculation changes. */
+(function(){const requested=new URLSearchParams(location.search).get('rfLang');
+const supported=['ka','en','de','fr','it','es','uk'];
+if(!supported.includes(requested))return;
+const full=false;
+const actual=full?requested:(requested==='ka'?'ka':'en');
+function sync(){const buttons=[...document.querySelectorAll('button[data-lang="ka"],button[data-lang="en"],button#ka,button#en')];
+const containers=new Set(buttons.map(b=>b.closest('.lang,.langs,.languages')||b));
+if(!full){const b=buttons.find(b=>(b.dataset.lang||b.id)===actual);if(b)b.click();}
+containers.forEach(el=>{el.style.setProperty('display','none','important');el.hidden=true;el.setAttribute('aria-hidden','true');});
+if(!full&&actual!==requested){const messages={"de":"Dieses Werkzeug ist derzeit auf Englisch und Georgisch verfügbar. Die deutsche Übersetzung ist in Arbeit.","fr":"Cet outil est actuellement disponible en anglais et en géorgien. La traduction française est en cours de préparation.","it":"Questo strumento è attualmente disponibile in inglese e georgiano. La traduzione italiana è in preparazione.","es":"Esta herramienta está disponible actualmente en inglés y georgiano. La traducción al español está en preparación.","uk":"Цей інструмент наразі доступний англійською та грузинською мовами. Український переклад готується."};const note=document.createElement('p');note.setAttribute('role','status');note.lang=requested;note.style.cssText='max-width:900px;margin:8px auto;padding:9px 12px;border:1px solid #3a5269;border-radius:8px;color:#f3cf7a;background:#152638;font:13px/1.5 Arial,sans-serif';note.textContent=messages[requested];(document.querySelector('main,.wrap')||document.body).prepend(note);}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync,{once:true});else sync();
+})();
+</script>
+</body></html>
