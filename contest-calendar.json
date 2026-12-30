@@ -1,27 +1,7 @@
 {
   "source": "WA7BNM Contest Calendar",
-  "date": "2026-12-29T00:00:00+00:00",
+  "date": "2026-12-30T00:00:00+00:00",
   "rows": [
-    [
-      "Worldwide Sideband Activity Contest",
-      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hj1pc",
-      "0100Z-0159Z, Dec 29"
-    ],
-    [
-      "QCX Challenge",
-      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003htjro",
-      "0300Z-0400Z, Dec 29"
-    ],
-    [
-      "ICWC Medium Speed Test",
-      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hh4ao",
-      "0300Z-0400Z, Dec 29"
-    ],
-    [
-      "Tuesday's Telegraphy Contest",
-      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hqzac",
-      "1930Z-2030Z, Dec 29"
-    ],
     [
       "Phone Weekly Test",
       "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hk481",
@@ -91,6 +71,26 @@
       "SARTG New Year RTTY Contest",
       "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i1gxf",
       "0800Z-1100Z, Jan 1"
+    ],
+    [
+      "AGCW Happy New Year Contest",
+      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hxtr8",
+      "0900Z-1200Z, Jan 1"
+    ],
+    [
+      "AGCW VHF/UHF Contest",
+      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hy1h2",
+      "1400Z-1700Z, Jan 1 (144) and 1700Z-1800Z, Jan 1 (432)"
+    ],
+    [
+      "IRTS 80m Counties Contest",
+      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i3mic",
+      "1700Z-1800Z, Jan 1"
+    ],
+    [
+      "K1USN Slow Speed Test",
+      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i8zcp",
+      "2000Z-2100Z, Jan 1"
     ]
   ]
 }
