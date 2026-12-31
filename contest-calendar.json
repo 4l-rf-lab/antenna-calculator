@@ -1,37 +1,7 @@
 {
   "source": "WA7BNM Contest Calendar",
-  "date": "2026-12-30T00:00:00+00:00",
+  "date": "2026-12-31T00:00:00+00:00",
   "rows": [
-    [
-      "Phone Weekly Test",
-      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hk481",
-      "0230Z-0300Z, Dec 30"
-    ],
-    [
-      "A1Club AWT",
-      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hl6wb",
-      "1145Z-1300Z, Dec 30"
-    ],
-    [
-      "CWops Test (CWT)",
-      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h9eci",
-      "1300Z-1400Z, Dec 30"
-    ],
-    [
-      "Mini-Test 40",
-      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hm9h3",
-      "1700Z-1759Z, Dec 30"
-    ],
-    [
-      "Mini-Test 80",
-      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hnc20",
-      "1800Z-1859Z, Dec 30"
-    ],
-    [
-      "CWops Test (CWT)",
-      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hagxe",
-      "1900Z-2000Z, Dec 30"
-    ],
     [
       "CWops Test (CWT)",
       "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hbjia",
@@ -91,6 +61,36 @@
       "K1USN Slow Speed Test",
       "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i8zcp",
       "2000Z-2100Z, Jan 1"
+    ],
+    [
+      "PODXS 070 Club PSKFest",
+      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i0ttn",
+      "0000Z-2400Z, Jan 2"
+    ],
+    [
+      "Marconi Club ARI Loano QSO Party Day",
+      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hrenq",
+      "0700Z-2100Z, Jan 2"
+    ],
+    [
+      "WW PMC Contest",
+      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i2bzr",
+      "1200Z, Jan 2 to 1200Z, Jan 3"
+    ],
+    [
+      "FT4 Field Day",
+      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003inrud",
+      "1200Z, Jan 2 to 1200Z, Jan 3"
+    ],
+    [
+      "RSGB AFS Contest, CW",
+      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hwz7n",
+      "1300Z-1700Z, Jan 2"
+    ],
+    [
+      "ARRL Kids Day",
+      "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hygww",
+      "1800Z-2359Z, Jan 2"
     ]
   ]
 }
